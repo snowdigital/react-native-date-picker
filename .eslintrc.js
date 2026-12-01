@@ -5,5 +5,6 @@ module.exports = {
   rules: {
     semi: [2, 'never'],
     curly: [2, 'multi-line'],
+    'prettier/prettier': ['error', { endOfLine: 'auto' }],
   },
 }
