@@ -1,4 +1,6 @@
-# React Native Date Picker [![npm](https://img.shields.io/npm/v/react-native-date-picker.svg)](https://www.npmjs.com/package/react-native-date-picker) [![npm](https://img.shields.io/npm/dm/react-native-date-picker.svg)](https://www.npmjs.com/package/react-native-date-picker)
+# React Native Date Picker
+
+> Maintained fork of [henninghall/react-native-date-picker](https://github.com/henninghall/react-native-date-picker).
 
 This is a React Native Date Picker with following main features:
 
@@ -7,49 +9,6 @@ This is a React Native Date Picker with following main features:
 🌍&nbsp; Various languages<br>
 🎨&nbsp; Customizable<br>
 🖼&nbsp; Modal or Inlined<br>
-
-## Sponsors
-
-Thanks to the sponsors 🩷
-
-<table border="1">
-  <tr align="center">
-    <td>
-    <a href="https://github.com/expo">
-    <img height="75" src="https://avatars.githubusercontent.com/u/12504344?s=200&v=4"  /></a>
-    </td>
-    <td>
-    <a href="https://github.com/nordicbraintech">
-    <img height="75" src="https://avatars.githubusercontent.com/u/54108407?s=200&v=4"  /></a>
-    </td>
-    <td>
-    <a href="https://github.com/moraex">
-    <img height="75" src="https://avatars.githubusercontent.com/u/10748945?v=4"  /></a>
-    </td>
-    <td>
-    <a href="https://github.com/hesenger">
-    <img height="75" src="https://avatars.githubusercontent.com/u/192213?s=200&v=4"  /></a>
-    </td>
-    <td>
-    <a href="https://github.com/hamxahussain">
-    <img height="75" src="https://avatars.githubusercontent.com/u/72290128?s=200&v=4"  /></a>
-    </td>
-    <td>
-    <a href="https://github.com/lepadatumihail">
-    <img height="75" src="https://avatars.githubusercontent.com/u/87653737?s=200&v=4"  /></a>
-    </td>
-  </tr>
-  <tr align="center">
-    <td><b>Expo</b></td>
-    <td><b>Nordic Brain Tech</b></td>
-    <td><b>moraex</b></td>
-    <td><b>hesenger</b></td>
-    <td><b>hamxahussain</b></td>
-    <td><b>lepadatumihail</b></td>
-  </tr>
-</table>
-
-[Become a sponsor](https://github.com/sponsors/henninghall)
 
 ## Modal
 
@@ -99,13 +58,13 @@ The second option is to use the inlined picker. Place it in a View or a custom m
 
 ```sh
 # npm
-npm install react-native-date-picker
+npm install https://github.com/snowdigital/react-native-date-picker
 
 # yarn
-yarn add react-native-date-picker
+yarn add https://github.com/snowdigital/react-native-date-picker
 
 # pnpm
-pnpm add react-native-date-picker
+pnpm add https://github.com/snowdigital/react-native-date-picker
 ```
 
 2. Install pods (skip for expo projects)
@@ -126,7 +85,7 @@ npx react-native run-android
 npx react-native run-ios
 ```
 
-If you're having troubles after following these steps, there might be a <a href="https://github.com/henninghall/react-native-date-picker/#user-content-linking">linking issue</a>.
+If you're having troubles after following these steps, there might be a <a href="#linking">linking issue</a>.
 
 ## Example 1: Modal
 
@@ -199,7 +158,7 @@ export default () => {
 
 ## Font size
 
-To change the font size on Android. Open `styles.xml` and place this code right above the `</resources>`. The font size is not possible to change in iOS out of the box, but there are some [iOS workarounds](https://github.com/henninghall/react-native-date-picker/discussions/171).
+To change the font size on Android. Open `styles.xml` and place this code right above the `</resources>`. The font size is not possible to change in iOS out of the box, but there are some [iOS workarounds (upstream discussion)](https://github.com/henninghall/react-native-date-picker/discussions/171).
 
 ```xml
 <style name="DatePickerTheme" parent="DatePickerBaseTheme">
@@ -213,7 +172,7 @@ This package supports React Native's new architecture (Fabric + Turbo Modules) f
 
 ## Linking
 
-This package supports automatic linking. Usually, the only thing you need to do is to install the package, the cocoapods dependencies (as described above). Then rebuild the project by running `react-native run-ios`, `react-native run-android` or start the build from within Xcode/Android Studio. If you're running a React Native version below 0.60 or your setup is having issues with automatic linking, you can run `npx react-native link react-native-date-picker` and rebuild. In some occations you'll have to manually link the package. Instructions in <a href="https://github.com/henninghall/react-native-date-picker/issues/40">this issue</a>.
+This package supports automatic linking. Usually, the only thing you need to do is to install the package, the cocoapods dependencies (as described above). Then rebuild the project by running `react-native run-ios`, `react-native run-android` or start the build from within Xcode/Android Studio. If you're running a React Native version below 0.60 or your setup is having issues with automatic linking, you can run `npx react-native link react-native-date-picker` and rebuild. In some occations you'll have to manually link the package. Instructions in <a href="https://github.com/henninghall/react-native-date-picker/issues/40">this upstream issue</a>.
 
 ## FAQ
 
@@ -323,7 +282,3 @@ Set mode property to `time` to show the time picker:
 ## About
 
 React Native Date Picker is a cross platform component for iOS and Android. It uses native code from respective platform to get the genuine look and feel the users expect. A strong motivation for creating this picker was the datetime mode on Android. It's quite unique for the platform and avoids two different picker popups, which normally is necessary. Instead, this datetime mode requires fewer user actions and enables a great user-experience.
-
-## Support this package!
-
-If you like this package, consider [becoming a sponsor](https://github.com/sponsors/henninghall) 🩷

@@ -23,11 +23,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git@github.com:henninghall/react-native-date-picker.git"
+    "url": "git@github.com:snowdigital/react-native-date-picker.git"
   },
-  "author": "henninghall",
+  "author": "snowluminum <hi@snowdigital.by>",
   "license": "MIT",
-  "homepage": "https://github.com/henninghall/react-native-date-picker",
+  "homepage": "https://github.com/snowdigital/react-native-date-picker",
   "keywords": [
     "datepicker",
     "date-picker",
