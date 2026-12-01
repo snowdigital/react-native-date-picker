@@ -1,5 +1,6 @@
 import { Platform } from 'react-native'
 
+/** @param {string[]} message */
 const getMessage = (message) => {
   return [
     '@snowdigital/react-native-date-picker is not installed correctly. Make sure you: ',
@@ -13,36 +14,18 @@ const getMessage = (message) => {
   ].join('\n')
 }
 
+/** @type {Partial<Record<import('react-native').PlatformOSType, string>>} */
 const messages = {
-  ios: {
-    expo: getMessage([
-      "1. Have rebuilt your app (with for instance 'npx expo run:ios')",
-      '2. Are not using Expo Go (Expo Go is unsupported). See README for more info: ',
-      'https://github.com/snowdigital/react-native-date-picker',
-    ]),
-    nonExpo: getMessage([
-      "1. Installed pods (by for instance running 'cd ios && pod install')",
-      "2. Rebuilt the app (by for instance 'npx react-native run-ios')",
-    ]),
-  },
-  android: {
-    expo: getMessage([
-      "1. Have rebuilt your app (with for instance 'npx expo run:android')",
-      '2. Are not using Expo Go (Expo Go is unsupported). See README for more info: ',
-      'https://github.com/snowdigital/react-native-date-picker',
-    ]),
-    nonExpo: getMessage([
-      "1. Rebuilt the app (by for instance 'npx react-native run-android')",
-    ]),
-  },
+  ios: getMessage([
+    "1. Installed pods if not using Expo (e.g. 'cd ios && pod install')",
+    "2. Rebuilt the app (e.g. 'npx react-native run-ios' or 'npx expo run:ios')",
+    '3. Are not using Expo Go (Expo Go is unsupported). See README for more info: https://github.com/snowdigital/react-native-date-picker',
+  ]),
+  android: getMessage([
+    "1. Rebuilt the app (e.g. 'npx react-native run-android' or 'npx expo run:android')",
+    '2. Are not using Expo Go (Expo Go is unsupported). See README for more info: https://github.com/snowdigital/react-native-date-picker',
+  ]),
 }
 
-export const getInstallationErrorMessage = () => {
-  try {
-    // @ts-ignore
-    require('expo-constants').default
-    return messages[Platform.OS].expo
-  } catch (e) {
-    return messages[Platform.OS].nonExpo
-  }
-}
+export const getInstallationErrorMessage = () =>
+  messages[Platform.OS] ?? getMessage([])
