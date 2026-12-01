@@ -7,3 +7,11 @@ githubREADME.md
 .gitignore
 scripts
 .maestro
+.github
+.eslintrc.js
+.prettierrc.js
+.watchmanconfig
+.xcode-version
+android/.gradle
+android/build
+*.patch

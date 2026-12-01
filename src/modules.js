@@ -15,7 +15,7 @@ export const getNativeComponent = () => {
         return requireNativeComponent('RNDatePicker')
       default:
         throw Error(
-          'react-native-date-picker is not supported on this platform'
+          '@snowdigital/react-native-date-picker is not supported on this platform'
         )
     }
   } catch (e) {
@@ -36,7 +36,7 @@ export const getNativeModule = () => {
           : NativeModules.RNDatePicker
       default:
         throw Error(
-          'react-native-date-picker is not supported on this platform'
+          '@snowdigital/react-native-date-picker is not supported on this platform'
         )
     }
   } catch (e) {
