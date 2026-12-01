@@ -190,11 +190,14 @@ This is unfortunately not possible due to the limitation in DatePickerIOS. You s
 
 ### Why does the Android app crash in production?
 
-If you have enabled <a href="https://facebook.github.io/react-native/docs/signed-apk-android#enabling-proguard-to-reduce-the-size-of-the-apk-optional">Proguard</a> for Android you might need to ignore some classes to get the the picker to work properly in android production/release mode. Add these lines to you proguard file (often called `proguard-rules.pro`):
+If you have enabled <a href="https://facebook.github.io/react-native/docs/signed-apk-android#enabling-proguard-to-reduce-the-size-of-the-apk-optional">Proguard</a> / R8 for Android, these rules are bundled automatically via `consumerProguardFiles`. If needed, you can also add these lines to your app's proguard file (often called `proguard-rules.pro`):
 
 ```
 -keep public class net.time4j.android.ApplicationStarter
 -keep public class net.time4j.PrettyTime
+-keep public class net.time4j.android.spi.AndroidResourceLoader {
+    public <init>();
+}
 ```
 
 ### What does it take to upgrade to v4 (4.0.0)?

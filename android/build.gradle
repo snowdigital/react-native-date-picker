@@ -37,6 +37,7 @@ android {
         targetSdkVersion safeExtGet('targetSdkVersion', 25)
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
         buildConfigField "boolean", "IS_NEW_ARCHITECTURE_ENABLED", isNewArchitectureEnabled().toString()
+        consumerProguardFiles 'proguard-rules.pro'
     }
 
     sourceSets {
