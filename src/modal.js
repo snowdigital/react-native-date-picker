@@ -76,12 +76,7 @@ export const useModal = ({ props, id }) => {
   useEffect(() => {
     if (shouldOpenModal(props, previousProps)) {
       closing.current = false
-      const params = Platform.select({
-        android: [props],
-        ios: [props, onConfirm, onCancel],
-      })
-      if (!params) throw Error('Unsupported platform')
-      NativeModule.openPicker(...params)
+      NativeModule.openPicker(props, onConfirm, onCancel)
     }
   }, [onCancel, onConfirm, previousProps, props])
 
@@ -94,6 +89,7 @@ export const useModal = ({ props, id }) => {
   }, [previousProps, props])
 
   useEffect(() => {
+    if (!props.modal) return
     const eventEmitter = new NativeEventEmitter(NativeModule)
     eventEmitter.addListener('onConfirm', onConfirm)
     eventEmitter.addListener('onCancel', onCancel)
@@ -101,5 +97,5 @@ export const useModal = ({ props, id }) => {
       eventEmitter.removeAllListeners('onConfirm')
       eventEmitter.removeAllListeners('onCancel')
     }
-  }, [onCancel, onConfirm])
+  }, [onCancel, onConfirm, props.modal])
 }
