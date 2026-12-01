@@ -10,8 +10,8 @@
     "test": "jest",
     "lint": "eslint .",
     "set-time-format": "adb shell settings put system time_12_24",
-    "test:android": "yarn test:android-12h-mode && yarn test:android-24h-mode",
-    "test:android:ci": "yarn test:android-12h-mode:ci && yarn test:android-24h-mode:ci",
+    "test:android": "npm run test:android-12h-mode && npm run test:android-24h-mode",
+    "test:android:ci": "npm run test:android-12h-mode:ci && npm run test:android-24h-mode:ci",
     "emulator": "scripts/start-android-emulator.sh"
   },
   "dependencies": {

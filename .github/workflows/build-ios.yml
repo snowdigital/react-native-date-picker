@@ -31,17 +31,17 @@ jobs:
         if: steps.cache.outputs.cache-hit != 'true'
         with:
           node-version: 18
-          cache: 'yarn'
+          cache: 'npm'
 
       - name: Install npm dependencies (example project)
         if: steps.cache.outputs.cache-hit != 'true'
         working-directory: ./examples/${{ env.PROJECT_NAME }}/
-        run: yarn install --frozen-lockfile
+        run: npm install
 
       - name: Install npm dependencies (root)
         if: steps.cache.outputs.cache-hit != 'true'
         working-directory: ./
-        run: yarn install --frozen-lockfile
+        run: npm ci
 
       - name: Setup Ruby
         if: steps.cache.outputs.cache-hit != 'true'
@@ -60,7 +60,7 @@ jobs:
         if: steps.cache.outputs.cache-hit != 'true'
         working-directory: ./examples/${{ env.PROJECT_NAME }}/
         run: |
-          yarn pods
+          npm run pods
 
       - name: Select Xcode
         if: steps.cache.outputs.cache-hit != 'true'

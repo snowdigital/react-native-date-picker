@@ -15,9 +15,11 @@ jobs:
 
       - name: Node
         uses: actions/setup-node@v4
+        with:
+          cache: 'npm'
 
       - name: Install npm dependencies
-        run: yarn install --frozen-lockfile
+        run: npm ci
 
       - name: Lint
-        run: yarn lint
+        run: npm run lint

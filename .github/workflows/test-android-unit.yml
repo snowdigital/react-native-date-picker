@@ -21,7 +21,7 @@ jobs:
 
       - name: Install npm dependencies
         working-directory: ./examples/Rn072
-        run: yarn install --frozen-lockfile
+        run: npm install
 
       - name: Run unit tests
         working-directory: ./examples/Rn072/android
